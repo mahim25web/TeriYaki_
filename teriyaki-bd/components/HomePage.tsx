@@ -141,7 +141,7 @@ export default function HomePage({
       <header className="sticky top-0 z-30 border-b border-[#e2dbd3] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
           <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="TeriYaki BD home">
-            <span className="grid size-9 place-items-center rounded-lg bg-[#ea4349] text-sm font-bold text-white">T</span>
+            <img src="/image.png" alt="" className="size-11 rounded-lg object-cover" />
             <span className="leading-tight"><span className="block font-sans text-base font-bold tracking-wide">TeriYaki BD</span><span className="block text-[9px] tracking-[.13em] text-[#525c66]">PAN-ASIAN KITCHEN</span></span>
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-bold md:flex">

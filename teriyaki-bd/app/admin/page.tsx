@@ -84,7 +84,10 @@ export default function Admin() {
   if (!ok) return (
     <main className="admin-shell min-h-screen grid place-items-center px-5">
       <form onSubmit={login} className="admin-card w-full max-w-md p-8 flex flex-col gap-4 shadow-[0_18px_50px_rgba(31,41,51,.10)]">
-        <Link href="/" className="text-center font-serif text-2xl tracking-[.12em]">TERIYAKI <span className="text-[#ea4349]">BD</span></Link>
+        <Link href="/" className="flex items-center justify-center gap-3" aria-label="TeriYaki BD home">
+          <img src="/image.png" alt="" className="size-12 rounded-xl object-cover" />
+          <span className="font-serif text-2xl tracking-[.12em]">TERIYAKI <span className="text-[#ea4349]">BD</span></span>
+        </Link>
         <div className="text-center mb-2"><p className="text-xs tracking-[.22em] text-[#ea4349] font-bold">ADMIN PORTAL</p><h1 className="font-serif text-3xl mt-1">Welcome back</h1></div>
         <label className="text-sm font-bold">Email<input name="email" type="email" required className="inp mt-2" placeholder="admin@example.com" /></label>
         <label className="text-sm font-bold">Password<input name="password" type="password" required className="inp mt-2" placeholder="••••••••" /></label>
@@ -108,7 +111,10 @@ export default function Admin() {
     <main className="admin-shell min-h-screen">
       <header className="sticky top-0 z-30 border-b border-[#e2dbd3] bg-white">
         <div className="mx-auto max-w-7xl px-5 lg:px-8 py-4 flex items-center justify-between">
-          <Link href="/" className="font-serif text-xl tracking-[.10em] shrink-0">TERIYAKI <span className="text-[#ea4349]">BD</span></Link>
+          <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="TeriYaki BD home">
+            <img src="/image.png" alt="" className="size-9 rounded-lg object-cover" />
+            <span className="font-serif text-xl tracking-[.10em]">TERIYAKI <span className="text-[#ea4349]">BD</span></span>
+          </Link>
           <div className="hidden md:flex items-center gap-2 text-sm text-[#525c66]"><span className="size-2 rounded-full bg-emerald-500"></span>Administrator</div>
           <button onClick={() => supabase.auth.signOut().then(() => setOk(false))} className="inline-flex items-center gap-2 rounded-full border border-[#e2dbd3] px-4 py-2 text-sm font-bold hover:bg-[#f4efea]">
             <LogOut size={16} /> <span className="hidden sm:inline">Sign out</span>
@@ -206,6 +212,7 @@ export default function Admin() {
       {printOrder && (
         <section id="order-print" className="hidden">
           <header className="text-center border-b border-black pb-4 mb-4">
+            <img src="/image.png" alt="TeriYaki BD" className="mx-auto mb-2 size-16 rounded-xl object-cover" />
             <h1 className="font-serif text-3xl tracking-widest">TERIYAKI <span className="text-[#C83D32]">BD</span></h1>
             <p>3rd Floor, House-42, Road-2, Satmasjid Road, Dhaka 1209</p><p>01875-558555</p><h2 className="font-semibold mt-3">Order Receipt</h2>
           </header>
