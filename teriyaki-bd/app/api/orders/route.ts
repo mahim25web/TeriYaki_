@@ -19,6 +19,7 @@ export async function POST(request: Request) {
   }
 
   let supabase;
+  let customerId: string;
   try {
     supabase = createSupabaseAdminClient();
     const { data: { user }, error } = await supabase.auth.getUser(accessToken);
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
         { status: 403 }
       );
     }
+    customerId = user.id;
   } catch (error) {
     console.error("Could not verify order customer:", error);
     return NextResponse.json(
@@ -111,7 +113,8 @@ export async function POST(request: Request) {
         { status: 422 }
       );
     }
-    const { data, error } = await supabase.rpc("place_order", {
+    const { data, error } = await supabase.rpc("place_order_for_customer", {
+      p_customer_id: customerId,
       p_restaurant_id: input.restaurantId,
       p_name: name,
       p_phone: phone,

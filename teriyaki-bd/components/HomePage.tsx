@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowRight, Clock3, MapPin, Menu as MenuIcon, Phone, ShoppingBag, Star } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock3, MapPin, Menu as MenuIcon, Phone, ShoppingBag, Star, UserRound, ClipboardList } from "lucide-react";
 import { supabase, taka } from "@/lib/supabase";
 import { useCart } from "@/lib/cart";
 import CustomerAuthDialog from "@/components/CustomerAuthDialog";
@@ -149,6 +149,8 @@ export default function HomePage({
             <a href="#location" className="hover:text-[#ea4349]">Location &amp; Hours</a>
           </nav>
           <div className="flex items-center gap-2">
+            <Link href="/my-orders" aria-label="My orders" title="My orders" className="grid size-9 place-items-center rounded-full border border-[#e2dbd3] hover:bg-[#f4efea]"><ClipboardList size={17} /></Link>
+            <Link href="/profile" aria-label="Customer profile" title="Customer profile" className="grid size-9 place-items-center rounded-full border border-[#e2dbd3] hover:bg-[#f4efea]"><UserRound size={17} /></Link>
             <a href="#order-menu" className="hidden rounded-full bg-[#f4efea] px-4 py-2 text-sm font-bold hover:bg-[#eae3dc] sm:inline-flex">Menu</a>
             <button type="button" onClick={checkout} className="inline-flex items-center gap-2 rounded-full bg-[#b91c2e] px-4 py-2 text-xs font-bold text-white hover:bg-[#7e292c] sm:text-sm">
               <ShoppingBag size={15} /> <span className="hidden sm:inline">Order Online</span>{count > 0 && <span className="rounded-full bg-white px-1.5 text-[#b91c2e]">{count}</span>}

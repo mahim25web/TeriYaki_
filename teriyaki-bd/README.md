@@ -2,7 +2,7 @@
 
 ## 1. Supabase
 1. Create a project at supabase.com.
-2. SQL Editor → run migrations in order: `001_schema.sql`, `002_seed_menu.sql`, `003_public_read_grants.sql`, `004_admin_table_grants.sql`, `005_admin_order_delete.sql`, and `006_distance_delivery.sql`.
+2. SQL Editor → run migrations in order: `001_schema.sql`, `002_seed_menu.sql`, `003_public_read_grants.sql`, `004_admin_table_grants.sql`, `005_admin_order_delete.sql`, `006_distance_delivery.sql`, and `007_customer_orders.sql`.
 3. Auth → enable customer sign-ups and require email confirmation. Enable Google under Auth → Providers and configure its Google OAuth client ID/secret.
 4. Add `http://localhost:3000/auth/callback` and your production `/auth/callback` URL to Supabase Auth's allowed redirect URLs. In Google Cloud, use the Supabase OAuth callback URL shown in Auth → Providers → Google (usually `https://<project-ref>.supabase.co/auth/v1/callback`).
 5. Auth → Users → create your admin user, then run:
@@ -25,6 +25,7 @@
 - The default public OSRM server is for development/testing and has no production SLA. Set `OSRM_BASE_URL` to a supported routing service for production. OSRM's `driving` profile is not motorcycle-specific.
 - The current ordering flow is single-restaurant; migration `006` seeds TERIYAKI BD as the default restaurant while the tables support restaurant-specific menu and order associations.
 - Customers must sign in with Google or verify an email/password account before adding items and placing orders. Google accounts must return a verified email from Google; email/password sign-up uses Supabase's confirmation email. The order API verifies the Supabase session and email confirmation server-side.
+- Customer profile details are saved to the signed-in Supabase user's metadata. New orders are linked to that user, and the My Orders page reads only orders owned by the signed-in customer; older orders from before migration `007_customer_orders.sql` remain unlinked.
 - The order API requires `SUPABASE_SERVICE_ROLE_KEY` on the server. Keep it private and rotate it if it has been exposed.
 
 Run focused pricing and OSRM response tests with `npm run test:delivery`.

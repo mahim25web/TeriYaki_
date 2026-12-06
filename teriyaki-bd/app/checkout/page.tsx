@@ -38,6 +38,8 @@ export default function Checkout() {
   const [authReady, setAuthReady] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -50,11 +52,15 @@ export default function Checkout() {
       }
       const session = data.session;
       setAccessToken(session?.user.email_confirmed_at ? session.access_token : null);
+      setCustomerName(String(session?.user.user_metadata?.full_name || session?.user.user_metadata?.name || ""));
+      setCustomerPhone(String(session?.user.user_metadata?.phone || ""));
       setAuthReady(true);
       if (!session?.user.email_confirmed_at) setAuthDialogOpen(true);
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setAccessToken(session?.user.email_confirmed_at ? session.access_token : null);
+      setCustomerName(String(session?.user.user_metadata?.full_name || session?.user.user_metadata?.name || ""));
+      setCustomerPhone(String(session?.user.user_metadata?.phone || ""));
     });
     return () => {
       active = false;
@@ -258,8 +264,8 @@ export default function Checkout() {
         <p className="flex justify-between text-sm">Estimated driving time <b>{Math.ceil(quote.estimatedDuration / 60)} min</b></p>}
       <p className="flex justify-between text-lg mt-1">Grand Total <b className="text-red">{distancePricingReady ? taka(total) : "Unavailable"}</b></p></section>
     <form onSubmit={submit} className="flex flex-col gap-3"><h2 className="font-serif text-2xl">Delivery Details</h2>
-      <input name="name" required minLength={2} placeholder="Full Name" className="inp" />
-      <input name="phone" required pattern="^(\+?88)?01[3-9][0-9]{8}$" placeholder="Phone (01XXXXXXXXX)" className="inp" />
+      <input name="name" required minLength={2} placeholder="Full Name" className="inp" value={customerName} onChange={event => setCustomerName(event.target.value)} />
+      <input name="phone" required pattern="^(\+?88)?01[3-9][0-9]{8}$" placeholder="Phone (01XXXXXXXXX)" className="inp" value={customerPhone} onChange={event => setCustomerPhone(event.target.value)} />
       <textarea name="address" required minLength={5} placeholder="Delivery Address" className="inp" onChange={addressChanged} />
       <input name="area" required placeholder="Area / Location" className="inp" onChange={addressChanged} />
       {distanceBased && <section className="bg-white border border-ink/10 p-3 flex flex-col gap-2">

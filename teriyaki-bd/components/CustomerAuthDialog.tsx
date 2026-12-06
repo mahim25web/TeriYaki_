@@ -110,7 +110,7 @@ export default function CustomerAuthDialog({ open, redirectPath, onClose }: Prop
             <h2 id="customer-auth-title" className="font-serif text-2xl">
               {mode === "signup" ? "Create your account" : "Welcome back"}
             </h2>
-            <p className="mt-1 text-sm text-olive">Create an account or sign in with Google to continue your order.</p>
+            <p className="mt-1 text-sm text-olive">Create an account or sign in with Google to access your customer account.</p>
           </div>
           <button type="button" onClick={onClose} className="text-xl" aria-label="Close sign up dialog">×</button>
         </div>
