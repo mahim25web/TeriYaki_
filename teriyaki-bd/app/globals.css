@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme{--color-ink:#171717;--color-cream:#F7F3EA;--color-red:#C83D32;--color-olive:#77785D;
+--font-serif:var(--f-serif),serif;--font-sans:var(--f-sans),var(--f-bn),sans-serif;}
+body{background:var(--color-cream);color:var(--color-ink);font-family:var(--font-sans)}
+.btn{background:var(--color-red);color:#fff;padding:.6rem 1.2rem;font-weight:600;transition:.2s}
+.btn:hover{background:var(--color-ink)}
+.inp{width:100%;border:1px solid #17171740;background:#fff;padding:.6rem}
+.admin-shell{--admin-red:#ea4349;--admin-cream:#faf8f6;--admin-ink:#1f2933}
+.admin-shell{background:#faf8f6;color:#1f2933;font-family:var(--font-sans)}
+.admin-shell .admin-card{background:#fff;border:1px solid #e2dbd3;border-radius:16px}
+.admin-shell .inp{border:1px solid #e2dbd3;border-radius:10px;padding:.65rem .8rem;outline:none;transition:.15s}
+.admin-shell .inp:focus{border-color:#ea4349;box-shadow:0 0 0 3px rgba(234,67,73,.10)}
+.admin-shell .btn{border-radius:9999px;padding:.65rem 1.1rem}
+.home-category-scroll::-webkit-scrollbar{display:none}
+@media print{
+  body *{visibility:hidden!important}
+  #order-print,#order-print *{visibility:visible!important}
+  #order-print{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;padding:24px;background:#fff;color:#111}
+}
