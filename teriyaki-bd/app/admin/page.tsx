@@ -14,6 +14,7 @@ export default function Admin() {
   const [items, setItems] = useState<any[]>([]);
   const [q, setQ] = useState("");
   const [msg, setMsg] = useState("");
+  const [savingOrderId, setSavingOrderId] = useState<string | null>(null);
   const [printOrder, setPrintOrder] = useState<any | null>(null);
 
   const load = async () => {
@@ -56,9 +57,41 @@ export default function Admin() {
   }
 
   const upd = async (table: string, id: string, patch: any) => {
-    const { error } = await supabase.from(table).update(patch).eq("id", id);
-    setMsg(error ? error.message : "Saved");
-    load();
+    const { data, error } = await supabase.from(table).update(patch).eq("id", id).select("id").maybeSingle();
+    if (error) return setMsg(`Update failed: ${error.message}`);
+    if (!data) return setMsg("Update failed: no row changed. Check your admin access and try again.");
+    await load();
+    setMsg("Saved.");
+  };
+
+  const updateOrderStatus = async (orderId: string, orderStatus: string) => {
+    setSavingOrderId(orderId);
+    setMsg("");
+    try {
+      const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw new Error(sessionError.message);
+      if (!session) throw new Error("Your session has expired. Sign in again.");
+
+      const response = await fetch("/api/admin/orders/status", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ orderId, status: orderStatus }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Could not save the order status.");
+
+      setOrders(current => current.map(order => order.id === orderId
+        ? { ...order, order_status: result.order.order_status }
+        : order));
+      setMsg(`Order status saved as ${result.order.order_status}.`);
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Could not save the order status. Please try again.");
+    } finally {
+      setSavingOrderId(null);
+    }
   };
 
   const removeOrder = async (id: string, orderNumber: string) => {
@@ -176,7 +209,7 @@ export default function Admin() {
                     <p className="mt-2 text-lg font-bold">{taka(o.total)}</p>
                   </div>
                   <div className="grid gap-2">
-                    <select className="inp" value={o.order_status} onChange={e => upd("orders", o.id, { order_status: e.target.value })}>{OS.map(s => <option key={s}>{s}</option>)}</select>
+                    <select className="inp" value={o.order_status} disabled={savingOrderId === o.id} onChange={e => updateOrderStatus(o.id, e.target.value)}>{OS.map(s => <option key={s}>{s}</option>)}</select>
                     <select className="inp" value={o.payment_status} onChange={e => upd("orders", o.id, { payment_status: e.target.value })}><option>Unpaid</option><option>Paid</option></select>
                     <div className="flex justify-between pt-1">
                       <button type="button" className="inline-flex items-center gap-1 text-sm font-bold" onClick={() => setPrintOrder(o)}><Printer size={15} />Print</button>
